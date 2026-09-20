@@ -1,0 +1,85 @@
+/* Feedback visual do fluxo Jogar / Confirmar (somente cliente).
+   Usado por `src/scripts/play.ts`: shake em erro, destaque do input
+   inválido, spinner nos botões e skeleton de tela cheia. */
+
+@keyframes shake-x {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+.animate-shake {
+  animation: shake-x 0.45s ease both !important;
+}
+
+.input-error {
+  border-color: var(--btn-primary-hover-bg) !important;
+  background-color: rgba(231, 111, 81, 0.12) !important;
+  box-shadow: 0 0 0 3px rgba(231, 111, 81, 0.35), inset 2px 2px 0 rgba(0, 0, 0, 0.15) !important;
+}
+
+.btn-loading {
+  position: relative !important;
+  pointer-events: none !important;
+  opacity: 0.8;
+}
+
+.btn-loading::after {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-left: 0.6em;
+  vertical-align: -0.15em;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-top-color: #fff;
+  animation: btn-spin 0.7s linear infinite;
+}
+
+@keyframes btn-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes click-float {
+  0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -70px) scale(1.2); }
+}
+
+@keyframes load-dot {
+  0%, 60%, 100% { opacity: 0.25; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-4px); }
+}
+
+.click-floater {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: var(--btn-primary-bg);
+  text-shadow: 2px 2px 0 var(--text-color-dark);
+  animation: click-float 0.7s ease-out forwards;
+}
+
+.load-dot {
+  display: inline-block;
+  animation: load-dot 1.2s ease-in-out infinite;
+}
+
+.load-dot:nth-child(2) { animation-delay: 0.15s; }
+.load-dot:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes skeleton-shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--layout-dark) 25%, var(--layout) 50%, var(--layout-dark) 75%);
+  background-size: 800px 100%;
+  animation: skeleton-shimmer 1.2s ease-in-out infinite;
+}
