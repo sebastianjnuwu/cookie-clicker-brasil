@@ -3,6 +3,7 @@ package config
 import (
 	"os"
 	"strconv"
+	"strings"
 	"time"
 )
 
@@ -15,6 +16,8 @@ type Config struct {
 	WriteTimeout    time.Duration
 	HeartbeatPeriod time.Duration
 	MaxConnections  int
+	// AllowedOrigins restringe a origem do WS (vazio = qualquer, só dev).
+	AllowedOrigins []string
 }
 
 func envOrDefault(key, fallback string) string {
@@ -44,5 +47,21 @@ func Load() Config {
 		WriteTimeout:    time.Duration(envIntOrDefault("WS_WRITE_TIMEOUT_SECONDS", 60)) * time.Second,
 		HeartbeatPeriod: time.Duration(envIntOrDefault("WS_HEARTBEAT_SECONDS", 30)) * time.Second,
 		MaxConnections:  envIntOrDefault("MAX_CONNECTIONS", 10000),
+		AllowedOrigins:  envList("ALLOWED_ORIGINS"),
 	}
+}
+
+/** envList lê lista separada por vírgula (vazio = ausente). */
+func envList(key string) []string {
+	raw := strings.TrimSpace(os.Getenv(key))
+	if raw == "" {
+		return nil
+	}
+	var out []string
+	for _, part := range strings.Split(raw, ",") {
+		if trimmed := strings.TrimSpace(part); trimmed != "" {
+			out = append(out, trimmed)
+		}
+	}
+	return out
 }

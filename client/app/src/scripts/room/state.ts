@@ -75,7 +75,22 @@ export const session = {
   lastSyncedScore: 0,
   /** Throttle do toast de erro no meio da partida. */
   lastClickErrorToast: 0,
+  /** Diferença servidor - aparelho em ms (corrige o timer). */
+  timeOffsetMs: 0,
 };
+
+/**
+ * Sincroniza o relógio com o `now` do servidor.
+ * @param serverNow Ms do servidor (vem em toda resposta de sala).
+ */
+export const syncClock = (serverNow: unknown): void => {
+  if (typeof serverNow === "number" && Number.isFinite(serverNow)) {
+    session.timeOffsetMs = serverNow - Date.now();
+  }
+};
+
+/** @returns agora no relógio do servidor (ms). */
+export const serverNow = (): number => Date.now() + session.timeOffsetMs;
 
 /** @returns código da sala salva no aparelho (ou ""). */
 export const getSavedRoom = (): string => window.localStorage.getItem(ROOM_KEY) ?? "";

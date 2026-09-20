@@ -14,10 +14,34 @@ import (
 	"github.com/sebastianjnuwu/cookie-clicker-brasil/server/internal/room"
 )
 
-var upgrader = websocket.Upgrader{
+var baseUpgrader = websocket.Upgrader{
 	ReadBufferSize:  1024,
 	WriteBufferSize: 1024,
-	CheckOrigin:     func(r *http.Request) bool { return true },
+}
+
+/**
+ * checkOrigin valida a origem do WS contra a allowlist.
+ * Lista vazia = qualquer origem (só dev). WebView do APK manda
+ * `http://localhost` (Android) ou `capacitor://localhost` (iOS).
+ */
+func (s *Server) checkOrigin(r *http.Request) bool {
+	if len(s.Config.AllowedOrigins) == 0 {
+		return true
+	}
+	origin := r.Header.Get("Origin")
+	for _, allowed := range s.Config.AllowedOrigins {
+		if origin == allowed {
+			return true
+		}
+	}
+	log.Printf("ws: origin %q rejeitada", origin)
+	return false
+}
+
+/** withNow carimba ms do servidor (cliente corrige o relógio pro timer). */
+func withNow(data map[string]any) map[string]any {
+	data["now"] = time.Now().UnixMilli()
+	return data
 }
 
 type Server struct {
@@ -62,7 +86,7 @@ func NewServer(cfg config.Config, rdb *redis.Client, onEvent func(context.Contex
 			if affected, members, dissolved := s.Rooms.LeaveRoom(client.ID); affected != nil && !dissolved {
 				s.Hub.SendToIDs(members, Message{
 					Type: "room:update",
-					Data: map[string]any{"room": affected},
+					Data: withNow(map[string]any{"room": affected}),
 				})
 			}
 			if s.OnEvent != nil {
@@ -111,6 +135,8 @@ func (s *Server) HealthHandler(w http.ResponseWriter, r *http.Request) {
 
 /** WsHandler promove a conexão para WebSocket (?id= reaproveita o id). */
 func (s *Server) WsHandler(w http.ResponseWriter, r *http.Request) {
+	upgrader := baseUpgrader
+	upgrader.CheckOrigin = s.checkOrigin
 	conn, err := upgrader.Upgrade(w, r, nil)
 	if err != nil {
 		return
@@ -158,11 +184,11 @@ func (s *Server) handleRoomJoin(client *Client, data any) {
 	log.Printf("ws: client %s joined room %s as %q", client.ID, joined.Code, req.Nick)
 	client.Send(Message{
 		Type: "room:joined",
-		Data: map[string]any{"room": joined},
+		Data: withNow(map[string]any{"room": joined}),
 	})
 	s.Hub.SendToIDs(s.Rooms.Members(joined.Code), Message{
 		Type: "room:update",
-		Data: map[string]any{"room": joined},
+		Data: withNow(map[string]any{"room": joined}),
 	})
 }
 
@@ -190,7 +216,7 @@ func (s *Server) handleRoomStart(client *Client, data any) {
 	log.Printf("ws: client %s started room %s", client.ID, started.Code)
 	s.Hub.SendToIDs(s.Rooms.Members(started.Code), Message{
 		Type: "room:started",
-		Data: map[string]any{"room": started},
+		Data: withNow(map[string]any{"room": started}),
 	})
 	// Fim automático: tempo da sala esgotou.
 	go s.scheduleFinish(started.Code, started.Time)
@@ -212,7 +238,7 @@ func (s *Server) scheduleFinish(code string, afterSeconds int) {
 	log.Printf("ws: room %s finished", code)
 	s.Hub.SendToIDs(members, Message{
 		Type: "room:finished",
-		Data: map[string]any{"room": finished},
+		Data: withNow(map[string]any{"room": finished}),
 	})
 }
 
@@ -240,7 +266,7 @@ func (s *Server) handleRoomReset(client *Client, data any) {
 	log.Printf("ws: client %s reset room %s to waiting", client.ID, reset.Code)
 	s.Hub.SendToIDs(s.Rooms.Members(reset.Code), Message{
 		Type: "room:update",
-		Data: map[string]any{"room": reset},
+		Data: withNow(map[string]any{"room": reset}),
 	})
 }
 // handleRoomClick soma cliques e devolve o total ao jogador.
@@ -280,7 +306,7 @@ func (s *Server) handleRoomLeave(client *Client) {
 	if !dissolved {
 		s.Hub.SendToIDs(members, Message{
 			Type: "room:update",
-			Data: map[string]any{"room": affected},
+			Data: withNow(map[string]any{"room": affected}),
 		})
 	}
 }

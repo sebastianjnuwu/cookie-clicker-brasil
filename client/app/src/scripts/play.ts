@@ -21,6 +21,7 @@ import {
   getSavedRoom,
   saveRoom,
   session,
+  syncClock,
   type RoomSnapshot,
 } from "./room/state";
 import {
@@ -68,7 +69,9 @@ socket.on("welcome", (data) => {
 socket.on("room:joined", (data) => {
   if (!session.waitingServer) return;
   finishRoomLoading();
-  const room = (data as { room?: RoomSnapshot } | undefined)?.room;
+  const payload = data as { room?: RoomSnapshot; now?: number } | undefined;
+  syncClock(payload?.now);
+  const room = payload?.room;
   if (!room) {
     goToStartScreen();
     return;
@@ -85,7 +88,9 @@ socket.on("room:joined", (data) => {
 
 /** A sala mudou: avisos, sumiço em 3s e troca de tela se virou o jogo. */
 socket.on("room:update", (data) => {
-  const room = (data as { room?: RoomSnapshot } | undefined)?.room;
+  const payload = data as { room?: RoomSnapshot; now?: number } | undefined;
+  syncClock(payload?.now);
+  const room = payload?.room;
   if (!room || room.code !== getSavedRoom()) return;
   if (session.currentRoom && session.currentRoom.code !== room.code) clearHideAll();
   announceRoomChanges(session.currentRoom, room);
@@ -112,7 +117,9 @@ socket.on("room:update", (data) => {
 /** Começou: vale pra TODA a sala; esconde tudo e só mostra o countdown. */
 socket.on("room:started", (data) => {
   if (session.waitingServer) finishRoomLoading();
-  const room = (data as { room?: RoomSnapshot } | undefined)?.room;
+  const payload = data as { room?: RoomSnapshot; now?: number } | undefined;
+  syncClock(payload?.now);
+  const room = payload?.room;
   if (!room || (room.code !== getSavedRoom() && session.currentRoom?.code !== room.code)) return;
   session.currentRoom = room;
   saveRoom(room.code);
@@ -128,7 +135,9 @@ socket.on("room:started", (data) => {
 /** Terminou: ranking com o placar do servidor. */
 socket.on("room:finished", (data) => {
   if (session.waitingServer) finishRoomLoading();
-  const room = (data as { room?: RoomSnapshot } | undefined)?.room;
+  const payload = data as { room?: RoomSnapshot; now?: number } | undefined;
+  syncClock(payload?.now);
+  const room = payload?.room;
   if (!room || room.code !== getSavedRoom()) return;
   session.currentRoom = room;
   showRanking(room);

@@ -9,7 +9,7 @@
 import { playJoin, playNotify } from "../sounds";
 import { translate } from "../../locales/main";
 import { startMatch, stopMatch, isMatchRunning } from "../game";
-import { session, type RoomPlayer, type RoomSnapshot } from "./state";
+import { session, serverNow, type RoomPlayer, type RoomSnapshot } from "./state";
 import { roomModal, startScreen, finishRoomLoading } from "./feedback";
 import { updateLobbyUI, clearHideAll } from "./lobby";
 
@@ -127,7 +127,7 @@ export const showGame = (): void => {
   if (isMatchRunning() && key === matchKey) return;
   matchKey = key;
   const total = room.time > 0 ? room.time : 60;
-  const elapsed = room.startedAt ? Math.floor((Date.now() - room.startedAt) / 1000) : 0;
+  const elapsed = room.startedAt ? Math.floor((serverNow() - room.startedAt) / 1000) : 0;
   const remaining = Math.min(total, Math.max(1, total - elapsed));
   const base = (session.myId && room.players[session.myId]?.score) || 0;
   startMatch(remaining, base);
