@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cookie Clicker Brasil</title>  
+
+  <!-- SEO -->  
+  <meta name="theme-color" content="#FBF0C1">
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="Cookie Clicker Brasil - Looking for a new game to play with your friends? Play now!">
+  <meta name="description" lang="pt-BR" content="Cookie Clicker Brasil - Procurando um jogo novo para jogar com seus amigos?">
+  <meta name="keywords" content="Cookie Clicker, Game, Brasil, "> 
+  
+  <!-- Author --->
+  <meta name="author" content="Sebastian Jn <sebastianjnuwu@gmail.com>" />
+  
+  <!-- Open Graph -->  
+  <meta property="og:site_name" content="Cookie Clicker Brasil">
+  <meta property="og:title" content="Cookie Clicker Brasil">
+  <meta property="og:description" content="Cookie Clicker Brasil - Procurando um jogo novo para jogar com seus amigos? Jogue agora!">
+  <meta property="og:description" lang="en" content="Cookie Clicker Brasil - Looking for a new game to play with your friends? Play now!">
+  <meta property="og:image" content="https://cookie-clicker-brasil.vercel.app/favicon.ico">
+  <meta property="og:url" content="https://cookie-clicker-brasil.vercel.app/">
+  <meta property="og:locale" content="en">
+  <meta property="og:locale:alternate" content="pt-BR" />
+  <meta property="og:type" content="website">  
+  
+  <!-- Links and Scripts -->  
+  <link rel="preload" as="image" href="./favicon.ico" fetchpriority="high">
+  <link rel="preload" as="image" href="./images/cookie/cookie-default.webp" fetchpriority="high">
+  <link rel="manifest" href="manifest.json">
+  <link rel="canonical" href="https://cookie-clicker-brasil.vercel.app">
+  
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="./favicon.ico" type="image/webp">
+  <link rel="apple-touch-icon" href="./favicon.ico">  
+  
+  <!-- Fonts -->  
+  <style>
+    @import "tailwindcss";
+
+    @font-face {
+      font-family: "minecraftia";
+      font-style: normal;
+      font-weight: 400;
+      src: url("./fonts/Minecraftia.woff") format("woff");
+    }
+
+    @keyframes avatar-in {
+      from {
+        opacity: 0;
+        transform: scale(0.7) translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .animate-avatar-in {
+      animation: avatar-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes toast-in {
+      from {
+        opacity: 0;
+        transform: translateY(-24px) scale(0.92);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes toast-out {
+      from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      to {
+        opacity: 0;
+        transform: translateY(-24px) scale(0.92);
+      }
+    }
+
+    .animate-toast-in {
+      animation: toast-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .animate-toast-out {
+      animation: toast-out 0.3s cubic-bezier(0.55, 0, 0.55, 0.2) both;
+    }
+
+    [data-break] {
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-pressed {
+      transform: scale(0.94) !important;
+      filter: brightness(1.05);
+    }
+
+    @keyframes btn-break-shake {
+      0%, 100% { transform: translateX(0) rotate(0); }
+      15% { transform: translateX(-2px) rotate(-0.8deg) scale(1.02); }
+      30% { transform: translateX(2px) rotate(0.8deg) scale(1.02); }
+      45% { transform: translateX(-2px) rotate(-0.6deg) scale(1.03); }
+      60% { transform: translateX(2px) rotate(0.6deg) scale(1.03); }
+      75% { transform: translateX(-1px) rotate(-0.3deg) scale(1.04); }
+      90% { transform: translateX(1px) rotate(0.3deg) scale(1.05); }
+    }
+
+    .btn-breaking {
+      position: relative;
+      animation: btn-break-shake 0.28s linear infinite alternate;
+      box-shadow: 0 0 0 4px rgba(231, 111, 81, 0.7), inset 0 0 18px rgba(124, 61, 24, 0.55);
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(255, 251, 222, 0.25) 0 2px, transparent 3px),
+        radial-gradient(circle at 75% 60%, rgba(255, 251, 222, 0.25) 0 2px, transparent 3px),
+        radial-gradient(circle at 40% 80%, rgba(255, 251, 222, 0.25) 0 2px, transparent 3px),
+        radial-gradient(circle at 85% 25%, rgba(255, 251, 222, 0.25) 0 2px, transparent 3px) !important;
+    }
+
+    .btn-breaking::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      pointer-events: none;
+      opacity: 0.9;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60' preserveAspectRatio='none'%3E%3Cpath d='M20 5 L38 18 L30 28 L48 20 L60 34 L52 46 L74 40 L88 30 L108 44' fill='none' stroke='%233a1c0d' stroke-width='2.2' stroke-linecap='round' stroke-dasharray='6 4'/%3E%3Cpath d='M12 42 L30 36 L46 48 L62 38' fill='none' stroke='%233a1c0d' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M85 8 L78 22 L96 20 L104 34' fill='none' stroke='%233a1c0d' stroke-width='1.6' stroke-linecap='round' stroke-dasharray='4 3'/%3E%3C/svg%3E");
+      background-size: 100% 100%;
+      filter: drop-shadow(0 0 2px rgba(124, 61, 24, 0.6));
+    }
+
+    .btn-breaking::after {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      pointer-events: none;
+      opacity: 0.9;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60' preserveAspectRatio='none'%3E%3Cpath d='M10 12 L26 8 L34 22 L52 12 L60 28 L80 18 L96 24 L110 12' fill='none' stroke='%23b08968' stroke-width='1.2' stroke-linecap='round' stroke-dasharray='3 5'/%3E%3C/svg%3E");
+      background-size: 100% 100%;
+    }
+
+    @keyframes crumbs-fly {
+      0% { transform: translate(0, 0) rotate(0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.4); opacity: 0; }
+    }
+
+    .btn-shatter {
+      animation: btn-shatter 0.28s ease-in forwards;
+      position: relative;
+    }
+
+    .btn-shatter::before,
+    .btn-shatter::after {
+      content: "•";
+      position: absolute;
+      font-size: 1.1rem;
+      line-height: 1;
+      color: #7c3d18;
+      pointer-events: none;
+      z-index: 3;
+      animation: crumbs-fly 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .btn-shatter::before {
+      top: 20%;
+      left: 12%;
+      --dx: -34px;
+      --dy: -22px;
+      --rot: -260deg;
+    }
+
+    .btn-shatter::after {
+      top: 55%;
+      right: 14%;
+      --dx: 38px;
+      --dy: -18px;
+      --rot: 220deg;
+    }
+
+    :root {
+      --layout: #fffbde;
+      --layout-dark: #ecda86;
+      --text-color: #fdd388;
+      --text-color-dark: #7c3d18;
+      --btn-secondary-bg: #b08968;
+      --btn-secondary-hover-bg: #8d6e54;
+      --btn-primary-bg: #f4a261;
+      --btn-primary-hover-bg: #e76f51;
+    }
+
+    @keyframes menu-blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    @keyframes menu-title-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes menu-rainbow {
+      0% { color: #e76f51; }
+      25% { color: #f6c945; }
+      50% { color: #6ab547; }
+      75% { color: #4a90d9; }
+      100% { color: #e76f51; }
+    }
+
+    .animate-menu-blink {
+      animation: menu-blink 1.2s step-start infinite;
+    }
+
+    .animate-menu-title {
+      animation: menu-title-float 3s ease-in-out infinite;
+    }
+
+    .animate-menu-rainbow {
+      animation: menu-rainbow 4s linear infinite;
+    }
+
+    input[type="range"]#volume,
+    input[type="range"]#music-volume {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 14px;
+      border: 2px solid var(--text-color-dark);
+      background: var(--layout);
+      cursor: pointer;
+    }
+
+    input[type="range"]#volume::-webkit-slider-runnable-track,
+    input[type="range"]#music-volume::-webkit-slider-runnable-track {
+      position: relative;
+      height: 8px;
+      background: linear-gradient(
+        to right,
+        var(--btn-primary-bg) 0 var(--volume-fill, 50%),
+        var(--layout-dark) var(--volume-fill, 50%) 100%
+      );
+    }
+
+    input[type="range"]#volume::-webkit-slider-thumb,
+    input[type="range"]#music-volume::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      margin-top: -6px;
+      background: var(--text-color-dark);
+      border: 2px solid var(--layout);
+      box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    input[type="range"]#volume::-moz-range-track,
+    input[type="range"]#music-volume::-moz-range-track {
+      height: 8px;
+      background: var(--layout-dark);
+    }
+
+    input[type="range"]#volume::-moz-range-progress,
+    input[type="range"]#music-volume::-moz-range-progress {
+      height: 8px;
+      background: var(--btn-primary-bg);
+    }
+
+    input[type="range"]#volume::-moz-range-thumb,
+    input[type="range"]#music-volume::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      background: var(--text-color-dark);
+      border: 2px solid var(--layout);
+      box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    .screen-frame {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .screen-frame {
+        display: block;
+      }
+
+      .screen-frame > div {
+        filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+      }
+    }
+
+  </style> 
+  
+  <!-- Ads -->
+  <meta name="google-adsense-account" content="ca-pub-6690516270288705">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6690516270288705" crossorigin="anonymous"></script>  
+  
+  <script type="module" src="./src/main.ts"></script>
+</head>
+<body class="flex flex-col justify-center items-center h-screen bg-[linear-gradient(to_bottom,var(--layout),var(--layout-dark))]">
+
+  <!-- MONITOR FRAME (desktop only) -->
+  <div class="screen-frame pointer-events-none fixed inset-0 z-[40]">
+    <div class="frame-corner pointer-events-none absolute top-0 left-0 h-[56px] w-[56px] bg-[#14161a]" style="clip-path: polygon(0 0, 42px 0, 42px 14px, 28px 14px, 28px 28px, 14px 28px, 14px 42px, 0 42px);"></div>
+    <div class="frame-corner pointer-events-none absolute top-0 right-0 h-[56px] w-[56px] bg-[#14161a]" style="clip-path: polygon(14px 0, 56px 0, 56px 42px, 42px 42px, 42px 28px, 28px 28px, 28px 14px, 14px 14px);"></div>
+    <div class="frame-corner pointer-events-none absolute bottom-0 left-0 h-[56px] w-[56px] bg-[#14161a]" style="clip-path: polygon(0 14px, 14px 14px, 14px 28px, 28px 28px, 28px 42px, 42px 42px, 42px 56px, 0 56px);"></div>
+    <div class="frame-corner pointer-events-none absolute bottom-0 right-0 h-[56px] w-[56px] bg-[#14161a]" style="clip-path: polygon(56px 56px, 14px 56px, 14px 42px, 28px 42px, 28px 28px, 42px 28px, 42px 14px, 56px 14px);"></div>
+  </div>
+
+ <div id="overlay" class="hidden fixed inset-0 z-[998] bg-black/70"></div>
+ 
+ <!--- PRIVACY POLICY AND TERMS OF USE NOTICE MESSAGE --->
+ <cookie id='cookie' class="hidden fixed bottom-0 left-0 z-[999] w-full rounded-t-[50px] bg-[linear-gradient(to_bottom,var(--layout),var(--layout-dark))] text-[var(--text-color-dark)] shadow-[0_-4px_20px_rgba(0,0,0,0.5)]">
+  <div class='content text-center p-5 m-auto'>
+    <p class="text-sm leading-relaxed m-0"><i18next i18next-id="cookie.message"></i18next></p>
+    <div class="flex mt-2">
+      <div class="flex-1 px-2.5">
+        <button class="w-full rounded-[1.5rem] border-[1.2px] border-[var(--text-color-dark)] bg-white/10 px-4 py-2.5 text-xs uppercase tracking-wide text-[var(--text-color-dark)] cursor-pointer transition-colors hover:bg-[var(--layout-dark)]" id="reject-cookies">
+          <i class="fas fa-times-circle"></i> <i18next i18next-id="cookie.reject"></i18next>
+        </button>
+      </div>
+      <div class="flex-1 px-2.5">
+        <button class="w-full rounded-[1.5rem] border-[1.2px] border-[var(--text-color-dark)] bg-white/10 px-4 py-2.5 text-xs uppercase tracking-wide text-[var(--text-color-dark)] cursor-pointer transition-colors hover:bg-[var(--layout-dark)]" id="accept-cookies">
+          <i class="fas fa-cookie-bite"></i> <i18next i18next-id="cookie.accept"></i18next>
+        </button>
+      </div>
+    </div>
+  </div>
+ </cookie>
+
+ <!--- POPUP MESSAGE --->
+ <div class="fixed bottom-0 right-0 p-3">
+  <div id="message"></div>
+ </div>
+
+ <!-- SCREEN OF WHEN A NEW UPDATE IS AVAILABLE IN THE ANDROID APPLICATION --->
+ <div id="update-screen" class="hidden fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden bg-black/60 backdrop-blur-xl" style="display: none;">
+  <div class="w-[340px] max-w-[90%] rounded-[20px] border border-white/10 bg-white/5 p-10 text-center shadow-[0_0_40px_rgba(255,255,255,0.05)]">
+    <h1 class="mb-5 text-[1.8rem] font-semibold uppercase tracking-widest"><i18next i18next-id="update.title">New version available!</i18next></h1>
+    <a class="update-btn inline-block rounded-[20px] bg-[linear-gradient(to_bottom,var(--layout),var(--layout-dark))] px-8 py-3.5 text-base font-bold text-[var(--text-color)] shadow-[0_4px_10px_rgba(0,0,0,0.1)] transition-all hover:scale-105 hover:shadow-[0_0_5px_var(--layout-dark)]">
+      <i class="fas fa-download"></i> <i18next i18next-id="update.download">Download</i18next>
+    </a>
+  </div>
+</div>
+
+ <!--- SPLASH SCREEN --->
+  <div id="splash-screen" class="flex flex-col items-center justify-center h-screen">
+    <img class="w-60 p-4 cursor-pointer" src="./favicon.ico" alt="Cookie Clicker Brasil" width="240" height="240" fetchpriority="high" decoding="async" />
+    <div class="absolute bottom-[5vh] left-1/2 -translate-x-1/2 text-center font-['Press_Start_2P'] text-[0.45rem] text-[var(--text-color-dark)] md:bottom-[3vh] md:text-[0.5rem] [&_a]:underline [&_a]:cursor-pointer">
+      <i18next i18next-id="splashScreen.policy"><a data-bs-toggle="modal" data-bs-target="#terms_modal">Termos de Uso</a> e <a data-bs-toggle="modal" data-bs-target="#policy_modal">Política de Privacidade</a></i18next>
+    </div>
+ </div>
+
+
+<!-- THE GAME'S START MENU -->
+<div
+  id="start-screen"
+  class="hidden min-h-screen w-full flex-col items-center justify-center overflow-hidden px-6"
+  style="display: none;"
+>
+  <div class="flex w-full max-w-md flex-col items-center">
+
+    <!-- GAME TITLE -->
+    <div class="mb-12 text-center">
+      <div class="mb-4 text-[0.65rem] font-['Press_Start_2P'] uppercase tracking-[0.3em] text-[var(--text-color-dark)] opacity-70">
+        <i18next i18next-id="menu.title">Cookie</i18next>
+      </div>
+
+      <h1
+        class="animate-menu-title title font-['Press_Start_2P'] text-[2.5rem] font-bold leading-tight tracking-tight text-[var(--text-color-dark)] [text-shadow:4px_4px_0_var(--text-color-dark)] sm:text-[3.2rem]"
+      >
+        <span class="animate-menu-rainbow">
+          <i18next i18next-id="menu.cookieTitle">Cookie</i18next>
+        </span>
+      </h1>
+    </div>
+
+    <!-- MENU -->
+    <div class="menu flex w-full flex-col gap-4">
+
+      <!-- PLAY -->
+      <button
+        id="start-playing"
+        data-break
+        class="group flex w-full cursor-pointer items-center justify-center gap-4 rounded-xl border-4 border-[var(--text-color-dark)] bg-[var(--btn-primary-bg)] px-8 py-5 font-['Press_Start_2P'] text-sm font-bold text-white shadow-[5px_5px_0_var(--text-color-dark)] transition-all duration-100 hover:translate-x-1 hover:translate-y-1 hover:bg-[var(--btn-primary-hover-bg)] hover:shadow-[3px_3px_0_var(--text-color-dark)] active:translate-x-1.5 active:translate-y-1.5 active:shadow-none"
+      >
+        <i class="fas fa-play text-base transition-transform group-hover:scale-110"></i>
+
+        <i18next i18next-id="menu.playButton">
+          Play
+        </i18next>
+      </button>
+
+      <!-- SETTINGS -->
+      <button
+        id="start-settings"
+        data-break
+        class="group flex w-full cursor-pointer items-center justify-center gap-4 rounded-xl border-4 border-[var(--text-color-dark)] bg-[var(--btn-secondary-bg)] px-8 py-5 font-['Press_Start_2P'] text-sm font-bold text-white shadow-[5px_5px_0_var(--text-color-dark)] transition-all duration-100 hover:translate-x-1 hover:translate-y-1 hover:bg-[var(--btn-secondary-hover-bg)] hover:shadow-[3px_3px_0_var(--text-color-dark)] active:translate-x-1.5 active:translate-y-1.5 active:shadow-none"
+        data-bs-toggle="modal"
+        data-bs-target="#settings_modal"
+      >
+        <i class="fas fa-cog text-base transition-transform duration-300 group-hover:rotate-90"></i>
+
+        <i18next i18next-id="menu.settings">
+          Settings
+        </i18next>
+      </button>
+
+    </div>
+
+    <!-- FOOTER / HINT -->
+    <div class="mt-12 flex flex-col items-center gap-3">
+      <p
+        class="animate-menu-blink font-['Press_Start_2P'] text-[0.55rem] text-[var(--text-color-dark)]"
+      >
+        <i18next i18next-id="splashScreen.splashClick">
+          Toque para jogar!
+        </i18next>
+      </p>
+    </div>
+
+  </div>
+</div>
+
+ <!-- COUNTDOWN --->
+ <div class="hidden fixed inset-0 z-[9999] justify-center items-center bg-black/70" style="display: none;" id="countdown-container">
+   <h1 id="countdown" class="text-center font-['minecraftia'] text-[8rem] text-[#f4a460] [text-shadow:4px_4px_8px_#d2691e]">3</h1>
+ </div>
+
+  <!-- GAME SCREEN WHEN YOU CLICK ON THE COOKIE  --->
+  <ui style="display: none;">
+
+        <div id="ranking" class="hidden min-h-screen w-full items-center justify-center px-4 py-8">
+          <div class="flex w-full max-w-md flex-col items-center gap-4 rounded-3xl border-4 border-[var(--text-color-dark)] bg-[linear-gradient(to_bottom,var(--layout),var(--layout-dark))] p-6 font-['Press_Start_2P'] shadow-[0_10px_30px_rgba(0,0,0,0.25)]">
+            <h2 class="flex items-center gap-2 text-[0.9rem] font-bold text-[var(--text-color-dark)]">
+              <i class="fas fa-trophy text-[var(--btn-primary-bg)]"></i>
+              <i18next i18next-id="ranking.rankingTitle">Ranking</i18next>
+            </h2>
+            <ul id="ranking-list" class="flex max-h-72 w-full flex-col gap-2 overflow-y-auto overscroll-contain touch-pan-y [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"></ul>
+            <div class="flex w-full flex-col gap-2">
+                <button id="room_restart" class="hidden w-full cursor-pointer items-center justify-center gap-3 rounded-xl border-4 border-[var(--text-color-dark)] bg-[var(--btn-primary-bg)] px-6 py-4 text-[0.65rem] font-bold text-white shadow-[5px_5px_0_var(--text-color-dark)] transition-all duration-100 hover:translate-x-1 hover:translate-y-1 hover:bg-[var(--btn-primary-hover-bg)] hover:shadow-[3px_3px_0_var(--text-color-dark)] active:translate-x-1.5 active:translate-y-1.5 active:shadow-none">
+                    <i class="fas fa-rotate-right"></i>
+                    <i18next i18next-id="ranking.restartButton">Again</i18next>
+                </button>
+                <button id="game_exit" class="flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl border-4 border-[var(--text-color-dark)] bg-[var(--btn-secondary-bg)] px-6 py-4 text-[0.65rem] font-bold text-white shadow-[5px_5px_0_var(--text-color-dark)] transition-all duration-100 hover:translate-x-1 hover:translate-y-1 hover:bg-[var(--btn-secondary-hover-bg)] hover:shadow-[3px_3px_0_var(--text-color-dark)] active:translate-x-1.5 active:translate-y-1.5 active:shadow-none">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <i18next i18next-id="ranking.leaveButton">Exit</i18next>
+                </button>
+            </div>
+          </div>
+        </div>
+
+    <div id="lobby_waiting" class="flex min-h-screen w-full items-center justify-center px-4 py-8">
+      <div class="flex w-full max-w-md flex-col items-center gap-4 rounded-3xl border-4 border-[var(--text-color-dark)] bg-[linear-gradient(to_bottom,var(--layout),var(--layout-dark))] p-6 font-['Press_Start_2P'] shadow-[0_10px_30px_rgba(0,0,0,0.25)]">
+
+        <div class="flex w-full items-center gap-3 rounded-2xl border-2 border-[var(--text-color-dark)] bg-[var(--btn-primary-bg)] p-3 shadow-[0_4px_10px_rgba(0,0,0,0.15)]">
+          <span class="relative flex h-4 w-4 shrink-0">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75"></span>
+            <span class="relative inline-flex h-4 w-4 rounded-full border-2 border-[var(--text-color-dark)] bg-white"></span>
+          </span>
+          <p class="m-0 flex-1 text-[0.6rem] font-bold leading-relaxed text-white [text-shadow:2px_2px_0_var(--text-color-dark)]">
+            <i18next i18next-id="ranking.waiting">Waiting...</i18next>
+          </p>
+          <i class="fas fa-hourglass-half shrink-0 text-lg text-white [text-shadow:2px_2px_0_var(--text-color-dark)]"></i>
+        </div>
+
+        <div class="flex w-full items-center gap-2 rounded-2xl border-2 border-[var(--text-color-dark)] bg-[var(--layout-dark)] p-3 shadow-[0_4px_10px_rgba(0,0,0,0.15)]">
+          <div class="flex min-w-0 flex-1 flex-col gap-1">
+            <span class="text-[0.5rem] font-bold text-[var(--btn-secondary-hover-bg)]">
+              <i class="fas fa-key mr-1"></i>
+              <i18next i18next-id="ranking.roomCode">Room Code:</i18next>
+            </span>
+            <span id="lobby_code" class="truncate text-[0.85rem] font-bold tracking-[0.2em] text-[var(--text-color-dark)] select-text">------</span>
+          </div>
+          <button type="button" id="copy_code" class="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border-2 border-[var(--text-color-dark)] bg-[var(--btn-primary-bg)] text-sm text-white shadow-[0_3px_6px_rgba(0,0,0,0.2)] transition-transform hover:scale-110 active:scale-95" title="copy">
+            <i class="fas fa-copy"></i>
+          </button>
+        </div>
+
+        <div class="flex w-full flex-col gap-2 rounded-2xl border-2 border-[var(--text-color-dark)] bg-[var(--layout-dark)] p-4 shadow-[0_4px_10px_rgba(0,0,0,0.15)]">
+          <div class="flex items-center justify-between text-[0.55rem] font-bold text-[var(--text-color-dark)]">
+            <span><i class="fas fa-users mr-1"></i><x id="online">1</x>/<x id="max">10</x></span>
+            <span id="lobby_host_badge" class="hidden text-[var(--btn-primary-bg)]"><i class="fas fa-crown mr-1"></i>HOST</span>
+          </div>
+          <div class="h-3 w-full overflow-hidden rounded-full border-2 border-[var(--text-color-dark)] bg-[var(--layout)]">
+            <div id="lobby_fill" class="h-full w-0 rounded-full bg-[var(--btn-primary-bg)] transition-all duration-300"></div>
+          </div>
+          <ul id="lobby_players" class="flex max-h-64 flex-col gap-2 overflow-y-auto overscroll-contain touch-pan-y [scrollbar-width:none] sm:max-h-72 [&::-webkit-scrollbar]:hidden"></ul>
+        </div>
+
+        <div class="flex w-full flex-col gap-2">
+          <button id="start_game" class="flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl border-4 border-[var(--text-color-dark)] bg-[var(--btn-primary-bg)] px-6 py-4 text-[0.65rem] font-bold text-white shadow-[5px_5px_0_var(--text-color-dark)] transition-all duration-100 hover:translate-x-1 hover:translate-y-1 hover:bg-[var(--btn-primary-hover-bg)] hover:shadow-[3px_3px_0_var(--text-color-dark)] active:translate-x-1.5 active:translate-y-1.5 active:shadow-none">
+            <i class="fas fa-play"></i>
+            <i18next i18next-id="ranking.startButton">Start</i18next>
+          </button>
+          <button id="leave_room" class="flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl border-4 border-[var(--text-color-dark)] bg-[var(--btn-secondary-bg)] px-6 py-4 text-[0.65rem] font-bold text-white shadow-[5px_5px_0_var(--text-color-dark)] transition-all duration-100 hover:translate-x-1 hover:translate-y-1 hover:bg-[var(--btn-secondary-hover-bg)] hover:shadow-[3px_3px_0_var(--text-color-dark)] active:translate-x-1.5 active:translate-y-1.5 active:shadow-none">
+            <i class="fas fa-sign-out-alt"></i>
+            <i18next i18next-id="ranking.leaveButton">Leave</i18next>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+        <div id="game" class="hidden min-h-screen w-full flex-col items-center justify-center gap-5 px-4 py-8 font-['Press_Start_2P']">
+            <div class="flex w-full max-w-md items-stretch gap-2">
+                <div class="flex-1 rounded-2xl border-4 border-[var(--text-color-dark)] bg-[var(--btn-primary-bg)] p-3 text-center shadow-[0_4px_10px_rgba(0,0,0,0.2)]">
+                    <p class="mb-1 text-[0.5rem] font-bold text-white/90">
+                        <i class="fas fa-cookie-bite mr-1"></i>
+                        <i18next i18next-id="general.cookies">Cookies</i18next>
+                    </p>
+                    <p id="click-cookie" class="text-2xl font-bold text-white [text-shadow:2px_2px_0_var(--text-color-dark)]">0</p>
+                </div>
+                <div class="flex-1 rounded-2xl border-4 border-[var(--text-color-dark)] bg-[var(--text-color-dark)] p-3 text-center shadow-[0_4px_10px_rgba(0,0,0,0.2)]">
+                    <p class="mb-1 text-[0.5rem] font-bold text-[var(--text-color)]">
+                        <i class="fas fa-bolt mr-1"></i>
+                        <i18next i18next-id="general.seconds">Seconds</i18next>
+                    </p>
+                    <p id="cps" class="text-2xl font-bold text-[var(--text-color)]">0</p>
+                </div>
+            </div>
+            <cookie class="relative flex cursor-pointer flex-col items-center justify-center rounded-full select-none">
+                <span class="absolute inline-flex h-64 w-64 rounded-full bg-[var(--btn-primary-bg)] opacity-25 blur-2xl" aria-hidden="true"></span>
+                <img id="cookie-img" src="./images/cookie/cookie-default.webp" oncontextmenu="return false;" alt="cookie default" width="240" height="240" fetchpriority="high" decoding="async" class="animate-menu-title relative w-60 rounded-full border-4 border-[var(--text-color-dark)] shadow-[0_10px_25px_rgba(0,0,0,0.35)] transition-transform duration-[20ms] will-change-transform select-none active:scale-90" draggable="false">
+            </cookie>
+            <div class="flex items-center gap-2 rounded-full border-2 border-[var(--text-color-dark)] bg-[var(--layout-dark)] px-5 py-2.5 shadow-[0_4px_8px_rgba(0,0,0,0.3)]">
+                <i class="fas fa-stopwatch text-sm text-[var(--btn-primary-bg)]"></i>
+                <span id="timer" class="text-[0.7rem] font-bold text-[var(--text-color-dark)]">0:00</span>
+            </div>
+        </div>
+
+    </ui>
+
+ <!--- MULTIPLAYER ROOM SETTINGS CARD --->
+ <div class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/60 p-4 backdrop-blur-sm" id="room_modal" data-modal>
+  <div class="flex min-h-full items-center justify-center">
+  <div class="my-4 flex max-h-[calc(100vh-2rem)] w-[min(100%,480px)] flex-col rounded-3xl border-4 border-[var(--text-color-dark)] bg-[linear-gradient(to_bottom,var(--layout),var(--layout-dark))] font-['Press_Start_2P'] shadow-[0_10px_30px_rgba(0,0,0,0.25)]">
+    <div class="flex items-center gap-2 rounded-t-[20px] border-b-4 border-[var(--text-color-dark)] bg-[var(--btn-primary-bg)] p-4 text-base font-bold text-white [text-shadow:2px_2px_0_var(--text-color-dark)]">
+      <h5 class="m-0 flex items-center gap-2" id="room_modalLabel">
+        <i class="fas fa-gamepad mr-2"></i>
+        <i18next i18next-id="menu.playButton">Jogar</i18next>
+      </h5>
+    </div>
+    <div class="flex-1 overflow-y-auto p-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div class="mb-5 flex items-center gap-4 rounded-2xl border-2 border-[var(--text-color-dark)] bg-[var(--layout-dark)] p-4 shadow-[0_4px_10px_rgba(0,0,0,0.15)]">
+        <img id="room-avatar-preview" alt="Avatar"
+          class="h-14 w-14 rounded-full border-4 border-[var(--text-color-dark)] bg-[var(--layout)] shadow-[0_4px_8px_rgba(0,0,0,0.2)]">
+        <div class="flex flex-1 flex-col gap-1">
+          <span class="text-[0.5rem] font-bold text-[var(--btn-secondary-hover-bg)]"><i18next i18next-id="settings.playingAs">Jogando como</i18next></span>
+          <span id="room-nickname-display" class="text-[0.6rem] font-bold text-[var(--text-color-dark)]">—</span>
+        </div>
+        <button type="button" data-bs-toggle="modal" data-bs-target="#avatar_modal"
+          class="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-[var(--text-color-dark)] bg-[var(--layout)] text-sm leading-none text-[var(--text-color-dark)] shadow-[0_2px_4px_rgba(0,0,0,0.15)] transition-all duration-150 hover:scale-105 hover:bg-[var(--layout-dark)] active:scale-95">
+          <i class="fas fa-pen-nib"></i>
+        </button>
+      </div>
+      <form id="form">
+          <div class="mb-3">
+              <label class="mb-2 inline-block font-bold whitespace-nowrap text-[0.6rem] text-[var(--text-color-dark)]">
+                  <i class="fas fa-list-ul mr-1"></i>
+                  <i18next i18next-id="game.gameOptionLabel">Choose an option:</i18next>
+              </label>
+              <div class="flex flex-col gap-2">
+                  <div class="flex cursor-pointer items-center gap-3 rounded-2xl border-2 border-[var(--text-color-dark)] bg-[var(--layout-dark)] px-3 py-2.5 transition-all duration-200 ease-in-out has-checked:border-[var(--btn-primary-bg)] has-checked:bg-[var(--layout)] has-checked:shadow-[inset_2px_2px_0_rgba(0,0,0,0.08)] hover:-translate-y-0.5 hover:bg-[var(--layout)] active:scale-[0.98]">
+                      <input class="peer pointer-events-none absolute h-0 w-0 opacity-0" type="radio" name="option_game" id="room_random"
+                          value="room_random">
+                      <label class="m-0 flex-1 cursor-pointer text-nowrap text-[0.55rem] font-bold leading-relaxed text-[var(--text-color-dark)]" for="room_random">
+                          <i class="fas fa-random mr-1"></i>
+                          <i18next i18next-id="game.randomRoom">Join a random room</i18next>
+                      </label>
+                  </div>
+
+                  <div class="flex cursor-pointer items-center gap-3 rounded-2xl border-2 border-[var(--text-color-dark)] bg-[var(--layout-dark)] px-3 py-2.5 transition-all duration-200 ease-in-out has-checked:border-[var(--btn-primary-bg)] has-checked:bg-[var(--layout)] has-checked:shadow-[inset_2px_2px_0_rgba(0,0,0,0.08)] hover:-translate-y-0.5 hover:bg-[var(--layout)] active:scale-[0.98]">
+                      <input class="peer pointer-events-none absolute h-0 w-0 opacity-0" type="radio" name="option_game" id="createRoom"
+                          value="create" checked>
+                      <label class="m-0 flex-1 cursor-pointer text-nowrap text-[0.55rem] font-bold leading-relaxed text-[var(--text-color-dark)]" for="createRoom">
+                          <i class="fas fa-plus-circle mr-1"></i>
+                          <i18next i18next-id="game.createRoom">Create a room</i18next>
+                      </label>
+                  </div>
+
+                  <div class="flex cursor-pointer items-center gap-3 rounded-2xl border-2 border-[var(--text-color-dark)] bg-[var(--layout-dark)] px-3 py-2.5 transition-all duration-200 ease-in-out has-checked:border-[var(--btn-primary-bg)] has-checked:bg-[var(--layout)] has-checked:shadow-[inset_2px_2px_0_rgba(0,0,0,0.08)] hover:-translate-y-0.5 hover:bg-[var(--layout)] active:scale-[0.98]">
+                      <input class="peer pointer-events-none absolute h-0 w-0 opacity-0" type="radio" name="option_game" id="room_join"
+                          value="join">
+                      <label class="m-0 flex-1 cursor-pointer text-nowrap text-[0.55rem] font-bold leading-relaxed text-[var(--text-color-dark)]" for="room_join">
+                          <i class="fas fa-sign-in-alt mr-1"></i>
+                          <i18next i18next-id="game.joinRoom">Join a room</i18next>
+                      </label>
+                  </div>
+              </div>
+          </div>
+
+          <div class="mb-3 hidden" id="code_container">
+              <hr class="mb-3 border-2 border-dashed border-[var(--text-color-dark)] opacity-40">
+              <label for="room_code" class="mb-2 inline-block font-bold whitespace-nowrap text-[0.6rem] text-[var(--text-color-dark)]">
+                  <i class="fas fa-key mr-1"></i>
+                  <i18next i18next-id="game.roomCodeLabel">Room Code</i18next>
+              </label>
+              <input type="text" class="w-full rounded-xl border-2 border-[var(--text-color-dark)] bg-[var(--layout)] px-3 py-2 text-[0.6rem] font-bold text-[var(--text-color-dark)] shadow-[inset_2px_2px_0_rgba(0,0,0,0.15)] transition-colors focus:border-[var(--btn-primary-bg)] focus:outline-none" id="room_code" name="room_code"
+                  placeholder="XN4ZXP" autocomplete="off" minlength="6" maxlength="6" spellcheck="false">
+          </div>
+
+
+          <div id="game_container">
+
+              <hr class="mb-4 border-2 border-dashed border-[var(--text-color-dark)] opacity-40">
+
+              <div class="flex flex-col gap-2 sm:flex-row">
+                  <div class="mb-3 grow">
+                      <label for="room_time" class="mb-2 block font-bold text-[0.6rem] text-[var(--text-color-dark)]">
+                          <i class="fas fa-clock mr-1"></i>
+                          <i18next i18next-id="game.gameTimeLabel">Game Time</i18next>
+                      </label>
+                      <div class="flex items-center gap-2 rounded-xl border-2 border-[var(--text-color-dark)] bg-[var(--layout)] px-2 py-1.5 shadow-[inset_2px_2px_0_rgba(0,0,0,0.15)] transition-colors has-focus-within:border-[var(--btn-primary-bg)]">
+                        <i class="fas fa-hourglass-half text-sm text-[var(--btn-primary-bg)]"></i>
+                        <input type="number" class="w-full min-w-0 bg-transparent text-[0.6rem] font-bold text-[var(--text-color-dark)] focus:outline-none" id="room_time" name="gameTime"
+                            placeholder="e.g. 30" min="10" max="600" value="10">
+                        <span class="shrink-0 text-[0.6rem] font-bold text-[var(--btn-secondary-hover-bg)]">s</span>
+                      </div>
+                  </div>
+                  <div class="mb-3 grow">
+                      <label for="player_limit" class="mb-2 block font-bold text-[0.6rem] text-[var(--text-color-dark)]">
+                          <i class="fas fa-users mr-1"></i>
+                          <i18next i18next-id="game.gamePlayerLimit">Player Limit</i18next>
+                      </label>
+                      <div class="flex items-center gap-2 rounded-xl border-2 border-[var(--text-color-dark)] bg-[var(--layout)] px-2 py-1.5 shadow-[inset_2px_2px_0_rgba(0,0,0,0.15)] transition-colors has-focus-within:border-[var(--btn-primary-bg)]">
+                        <i class="fas fa-user-group text-sm text-[var(--btn-primary-bg)]"></i>
+                        <input type="number" class="w-full min-w-0 bg-transparent text-[0.6rem] font-bold text-[var(--text-color-dark)] focus:outline-none" id="player_limit" name="playerLimit"
+                            placeholder="e.g. 10" min="2" max="50" value="10">
+                      </div>
+                  </div>
+              </div>
+
+
+
+                          <label for="room_public" class="mb-3 flex cursor-pointer items-center justify-between rounded-2xl border-2 border-[var(--text-color-dark)] bg-[var(--layout-dark)] px-3 py-2.5 transition-all duration-200 ease-in-out hover:-translate-y-0.5 hover:bg-[var(--layout)] active:scale-[0.98] has-checked:border-[var(--btn-primary-bg)]">
+                              <span class="m-0 inline-block font-bold whitespace-nowrap text-[0.6rem] text-[var(--text-color-dark)]">
+                                  <i class="fas fa-globe mr-1"></i>
+                                  <i18next i18next-id="game.publicRoomLabel">Public Room</i18next>
+                              </span>
+                              <span class="relative inline-flex h-7 w-[3.25rem] shrink-0 items-center">
+                                <input type="checkbox" class="peer absolute h-0 w-0 opacity-0" id="room_public"
+                                    name="room_public">
+                                <span class="absolute inset-0 cursor-pointer rounded-full border-2 border-[var(--text-color-dark)] bg-[var(--layout)] transition-colors duration-200 ease-in-out peer-checked:bg-[var(--btn-primary-bg)]"></span>
+                                <span class="absolute top-1 left-1 h-5 w-5 cursor-pointer rounded-full border-2 border-[var(--text-color-dark)] bg-white shadow-sm transition-transform duration-200 ease-in-out peer-checked:translate-x-[1.5rem]"></span>
+                              </span>
+                          </label>
+
+
+          </div>
+
+
+      </form>
+    </div>
+    <div class="flex justify-between p-4">
+        <button type="button" class="cursor-pointer rounded-full border-2 border-[var(--text-color-dark)] bg-[var(--btn-secondary-bg)] px-5 py-2.5 text-[0.55rem] font-bold text-white shadow-[0_3px_6px_rgba(0,0,0,0.2)] transition-colors hover:bg-[var(--btn-secondary-hover-bg)]" data-bs-dismiss="modal">
+            <i class="fas fa-times mr-1"></i>
+            <i18next i18next-id="modal.cancel">Cancel</i18next>
+        </button>
+        <button id="form_button" class="cursor-pointer rounded-full border-2 border-[var(--text-color-dark)] bg-[var(--btn-primary-bg)] px-5 py-2.5 text-[0.55rem] font-semibold text-white shadow-[0_3px_6px_rgba(0,0,0,0.2)] transition-colors hover:bg-[var(--btn-primary-hover-bg)]">
+            <i class="fas fa-check mr-1"></i>
+            <i18next i18next-id="modal.confirm">Confirm</i18next>
+        </button>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <!-- FULLSCREEN SKELETON WHEN CONFIRMING ROOM -->
+  <div id="room_skeleton" class="hidden fixed inset-0 z-[9998] flex-col bg-[linear-gradient(to_bottom,var(--layout),var(--layout-dark))] p-4 sm:p-6" aria-hidden="true">
+    <div class="mx-auto flex h-full w-full max-w-2xl flex-col gap-3 sm:gap-4">
+      <div class="skeleton h-12 w-full shrink-0 rounded-2xl sm:h-14"></div>
+      <div class="flex items-center gap-4 p-2">
+        <div class="skeleton h-14 w-14 shrink-0 rounded-full"></div>
+        <div class="flex flex-1 flex-col gap-2">
+          <div class="skeleton h-3 w-1/3 rounded-full"></div>
+          <div class="skeleton h-4 w-2/3 rounded-full"></div>
+        </div>
+      </div>
+      <div class="skeleton h-32 w-full shrink-0 rounded-2xl sm:h-40"></div>
+      <div class="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2">
+        <div class="skeleton h-full min-h-24 w-full rounded-2xl"></div>
+        <div class="skeleton h-full min-h-24 w-full rounded-2xl"></div>
+      </div>
+      <div class="skeleton h-12 w-full shrink-0 rounded-full sm:h-14"></div>
+    </div>
+  </div>
+
+  <!-- CARD TO CONFIGURE GAME  --->
+ <div class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/60 p-4 backdrop-blur-sm" id="settings_modal" data-modal>
+  <div class="flex min-h-full items-center justify-center">
+  <div class="my-4 flex max-h-[calc(100vh-2rem)] w-full max-w-[460px] flex-col rounded-3xl border-4 border-[var(--text-color-dark)] bg-[linear-gradient(to_bottom,var(--layout),var(--layout-dark))] font-['Press_Start_2P'] shadow-[0_10px_30px_rgba(0,0,0,0.25)]">
+    <div class="flex items-center gap-2 rounded-t-[20px] border-b-4 border-[var(--text-color-dark)] bg-[var(--btn-primary-bg)] p-4 text-base font-bold text-white [text-shadow:2px_2px_0_var(--text-color-dark)]">
+      <h5 class="m-0 flex items-center gap-2" id="settings_modalLabel">
+        <i class="fas fa-cog mr-2"></i>
+        <i18next i18next-id="menu.settings">Configurações</i18next>
+      </h5>
+    </div>
+    <div class="flex-1 overflow-y-auto p-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <form id="settings-form" class="flex flex-col gap-5">
+        <div class="flex items-center gap-4 rounded-2xl border-2 border-[var(--text-color-dark)] bg-[var(--layout-dark)] p-4 shadow-[0_4px_10px_rgba(0,0,0,0.15)]">
+          <img id="settings-avatar-preview" alt="Avatar"
+            class="h-16 w-16 rounded-full border-4 border-[var(--text-color-dark)] bg-[var(--layout)] shadow-[0_4px_8px_rgba(0,0,0,0.2)]">
+          <div class="flex flex-1 flex-col gap-2">
+            <span class="text-[0.6rem] font-bold text-[var(--text-color-dark)]"><i18next i18next-id="settings.avatar">Avatar</i18next></span>
+            <span id="settings-nickname-display" class="text-[0.6rem] font-bold text-[var(--btn-secondary-hover-bg)]">—</span>
+            <button type="button" data-bs-toggle="modal" data-bs-target="#avatar_modal"
+              class="w-fit cursor-pointer rounded-full border-2 border-[var(--text-color-dark)] bg-[var(--btn-primary-bg)] px-4 py-2 text-[0.5rem] font-bold text-white shadow-[0_3px_6px_rgba(0,0,0,0.2)] transition-colors hover:bg-[var(--btn-primary-hover-bg)]">
+              <i class="fas fa-pen mr-1"></i>
+              <i18next i18next-id="settings.editAvatar">Edit avatar</i18next>
+            </button>
+          </div>
+        </div>
+        <div class="flex flex-col gap-3 rounded-2xl border-2 border-[var(--text-color-dark)] bg-[var(--layout-dark)] p-4 shadow-[0_4px_10px_rgba(0,0,0,0.15)]">
+          <label for="language-select" class="flex items-center gap-3 text-[0.6rem] font-bold text-[var(--text-color-dark)]">
+            <i class="fas fa-globe text-lg"></i>
+            <i18next i18next-id="settings.language">Language</i18next>
+          </label>
+          <select id="language-select" name="language"
+            class="w-full cursor-pointer border-2 border-[var(--text-color-dark)] bg-[var(--layout)] px-3 py-2 text-[0.6rem] font-bold text-[var(--text-color-dark)] shadow-[inset_2px_2px_0_rgba(0,0,0,0.15)] focus:outline-none">
+            <option value="pt-BR">Português (BR)</option>
+            <option value="en-US">English (US)</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-3 rounded-2xl border-2 border-[var(--text-color-dark)] bg-[var(--layout-dark)] p-4 shadow-[0_4px_10px_rgba(0,0,0,0.15)]">
+          <span class="flex items-center gap-3 text-[0.6rem] font-bold text-[var(--text-color-dark)]">
+            <i class="fas fa-volume-up text-lg"></i>
+            <i18next i18next-id="settings.sound">Sound</i18next>
+          </span>
+          <div id="volume-container" class="flex items-center gap-4">
+            <input type="range" id="volume" name="volume" min="0" max="100" value="100" class="w-full cursor-pointer">
+            <span id="volume-value" class="w-10 text-right text-[0.6rem] font-bold text-[var(--text-color-dark)]">100%</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-3 rounded-2xl border-2 border-[var(--text-color-dark)] bg-[var(--layout-dark)] p-4 shadow-[0_4px_10px_rgba(0,0,0,0.15)]">
+          <span class="flex items-center gap-3 text-[0.6rem] font-bold text-[var(--text-color-dark)]">
+            <i class="fas fa-music text-lg"></i>
+            <i18next i18next-id="settings.music">Background Music</i18next>
+          </span>
+          <div id="music-volume-container" class="flex items-center gap-4">
+            <input type="range" id="music-volume" name="music-volume" min="0" max="100" value="100" class="w-full cursor-pointer">
+            <span id="music-volume-value" class="w-10 text-right text-[0.6rem] font-bold text-[var(--text-color-dark)]">100%</span>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="flex justify-end p-4">
+      <button type="button" class="cursor-pointer rounded-full border-4 border-[var(--text-color-dark)] bg-[var(--btn-secondary-bg)] px-6 py-3 text-xs font-bold text-white font-['Press_Start_2P'] shadow-[0_4px_8px_rgba(0,0,0,0.2)] transition-all duration-100 hover:bg-[var(--btn-secondary-hover-bg)] hover:-translate-y-0.5 hover:shadow-[0_6px_12px_rgba(0,0,0,0.25)] active:translate-y-0.5 active:shadow-none" data-bs-dismiss="modal">
+        <i class="fas fa-times"></i>
+        <i18next i18next-id="modal.cancel">Cancel</i18next>
+      </button>
+    </div>
+  </div>
+  </div>
+ </div>
+
+ <!--- CARD TO PICK YOUR AVATAR AND NICKNAME (DiceBear API) --->
+ <div class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/60 p-4 backdrop-blur-sm" id="avatar_modal" data-modal>
+  <div class="flex min-h-full items-center justify-center">
+  <div class="my-4 flex max-h-[calc(100vh-2rem)] w-full max-w-[440px] flex-col rounded-3xl border-4 border-[var(--text-color-dark)] bg-[linear-gradient(to_bottom,var(--layout),var(--layout-dark))] font-['Press_Start_2P'] shadow-[0_10px_30px_rgba(0,0,0,0.25)]">
+    <div class="flex items-center gap-2 rounded-t-[20px] border-b-4 border-[var(--text-color-dark)] bg-[var(--btn-primary-bg)] p-4 text-base font-bold text-white [text-shadow:2px_2px_0_var(--text-color-dark)]">
+      <h5 class="m-0 flex items-center gap-2">
+        <i class="fas fa-user mr-2"></i>
+        <i18next i18next-id="settings.avatar">Avatar</i18next>
+      </h5>
+    </div>
+    <div class="flex-1 overflow-y-auto p-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div id="avatar-preview-container" class="relative mx-auto mb-5 flex h-24 w-24 items-center justify-center rounded-full border-4 border-[var(--text-color-dark)] bg-[var(--layout)] shadow-[0_4px_10px_rgba(0,0,0,0.2)]">
+        <img id="avatar-preview" alt="Preview" class="h-24 w-24 rounded-full object-cover" />
+        <button type="button" id="avatar-random"
+          class="absolute -right-3 -bottom-2 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border-2 border-[var(--text-color-dark)] bg-[var(--btn-primary-bg)] text-sm text-white shadow-[0_3px_6px_rgba(0,0,0,0.2)] transition-transform hover:rotate-180 hover:scale-110"
+          title="🎲">
+          <i class="fas fa-dice"></i>
+        </button>
+      </div>
+
+      <label for="nickname-input" class="mb-2 flex items-center gap-3 text-[0.6rem] font-bold text-[var(--text-color-dark)]">
+        <i class="fas fa-tag text-lg"></i>
+        <i18next i18next-id="settings.nickname">Nickname</i18next>
+      </label>
+      <div class="mb-5 flex w-full items-stretch gap-2">
+        <input type="text" id="nickname-input" maxlength="13"
+          class="min-w-0 flex-1 rounded-xl border-2 border-[var(--text-color-dark)] bg-[var(--layout)] px-3 py-2 text-[0.6rem] font-bold text-[var(--text-color-dark)] shadow-[inset_2px_2px_0_rgba(0,0,0,0.15)] focus:outline-none"
+          placeholder="">
+        <button type="button" id="nickname-random"
+          class="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border-2 border-[var(--text-color-dark)] bg-[var(--btn-primary-bg)] text-base text-white shadow-[0_3px_6px_rgba(0,0,0,0.2)] transition-transform hover:scale-110 active:scale-95"
+          title="🎲">
+          <i class="fas fa-dice"></i>
+        </button>
+      </div>
+
+      <span class="mb-3 flex items-center gap-3 text-[0.6rem] font-bold text-[var(--text-color-dark)]">
+        <i class="fas fa-smile text-lg"></i>
+        <i18next i18next-id="settings.chooseAvatar">Choose your avatar</i18next>
+      </span>
+      <div id="avatar-grid" class="grid grid-cols-3 gap-3"></div>
+      <button type="button" id="avatar-load-more"
+        class="mx-auto mt-4 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-2 border-[var(--text-color-dark)] bg-[var(--layout-dark)] text-sm text-[var(--text-color-dark)] opacity-70 shadow-[0_2px_6px_rgba(0,0,0,0.15)] transition-all duration-200 hover:scale-110 hover:opacity-100 active:scale-90"
+        title="🎲">
+        <i class="fas fa-rotate-right"></i>
+      </button>
+
+      <div class="mt-6 flex justify-end gap-3">
+        <button type="button" data-bs-dismiss="modal"
+          class="cursor-pointer rounded-full border-2 border-[var(--text-color-dark)] bg-[var(--btn-secondary-bg)] px-5 py-2 text-[0.55rem] font-bold text-white transition-colors hover:bg-[var(--btn-secondary-hover-bg)]">
+          <i18next i18next-id="modal.cancel">Cancel</i18next>
+        </button>
+        <button type="button" id="avatar-save"
+          class="cursor-pointer rounded-full border-2 border-[var(--text-color-dark)] bg-[var(--btn-primary-bg)] px-5 py-2 text-[0.55rem] font-bold text-white shadow-[0_3px_6px_rgba(0,0,0,0.2)] transition-colors hover:bg-[var(--btn-primary-hover-bg)]">
+          <i class="fas fa-check mr-1"></i>
+          <i18next i18next-id="settings.saveAvatar">Save</i18next>
+        </button>
+      </div>
+    </div>
+  </div>
+  </div>
+ </div>
+
+ <!--- CARD TO PRESENT THE TERMS TO USERS FOLLOWING THE CORRECT POLICIES --->
+ <div class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/50 p-4 backdrop-blur-sm" id="terms_modal" data-modal>
+  <div class="flex min-h-full items-center justify-center">
+  <div class="my-4 w-full max-w-[500px] rounded-[16px] bg-[linear-gradient(to_bottom,var(--layout),var(--layout-dark))] font-['minecraftia'] shadow-[0_4px_10px_rgba(0,0,0,0.2)]">
+    <div class="flex items-center gap-2 rounded-t-[12px] bg-[var(--layout-dark)] p-4 text-lg font-bold text-[var(--text-color-dark)]">
+      <h5 class="m-0 flex items-center gap-2">
+        <i class="fas fa-file-signature mr-2"></i>
+        <i18next i18next-id="terms.title">Terms</i18next>
+      </h5>
+    </div>
+   <div class="p-5 max-h-[60vh] overflow-y-auto text-xs leading-relaxed text-[var(--text-color-dark)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+     <p class="mb-3 font-bold"><i18next i18next-id="terms.section1Title"></i18next></p>
+     <p class="mb-3"><i18next i18next-id="terms.section1Content"></i18next></p>
+     <p class="mb-3 font-bold"><i18next i18next-id="terms.section2Title"></i18next></p>
+     <p class="mb-3"><i18next i18next-id="terms.section2Content"></i18next></p>
+     <p class="mb-3 font-bold"><i18next i18next-id="terms.section3Title"></i18next></p>
+     <p class="mb-3"><i18next i18next-id="terms.section3Content"></i18next></p>
+     <p class="mb-3 font-bold"><i18next i18next-id="terms.section4Title"></i18next></p>
+     <p class="mb-3"><i18next i18next-id="terms.section4Content"></i18next></p>
+     <p class="mb-3 font-bold"><i18next i18next-id="terms.section5Title"></i18next></p>
+     <p class="mb-3"><i18next i18next-id="terms.section5Content"></i18next></p>
+     <p class="mb-3 font-bold"><i18next i18next-id="terms.section6Title"></i18next></p>
+     <p><i18next i18next-id="terms.section6Content"></i18next></p>
+   </div>
+   <div class="flex justify-between p-3.5">
+      <button type="button" class="cursor-pointer rounded-lg bg-[var(--btn-secondary-bg)] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[var(--btn-secondary-hover-bg)] hover:shadow-[0_4px_8px_rgba(0,0,0,0.2)] hover:scale-[1.03] active:scale-100" data-bs-dismiss="modal">
+   <i class="fas fa-times"></i>
+   <i18next i18next-id="modal.cancel">Cancel</i18next>
+      </button>
+    </div>
+    </div>
+  </div>
+  </div>
+
+ <!-- CARD FOR PLAYERS TO ACCEPT/DECLINE THE PRIVACY POLICIES EMPLOYED BY OUR GAME - POLITICALLY CORRECT!  --->
+ <div class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/50 p-4 backdrop-blur-sm" id="policy_modal" data-modal>
+  <div class="flex min-h-full items-center justify-center">
+  <div class="my-4 w-full max-w-[500px] rounded-[16px] bg-[linear-gradient(to_bottom,var(--layout),var(--layout-dark))] font-['minecraftia'] shadow-[0_4px_10px_rgba(0,0,0,0.2)]">
+    <div class="flex items-center gap-2 rounded-t-[12px] bg-[var(--layout-dark)] p-4 text-lg font-bold text-[var(--text-color-dark)]">
+      <h5 class="m-0 flex items-center gap-2">
+        <i class="fas fa-user-secret mr-2"></i> <i18next i18next-id="policy.title">Policy</i18next>
+      </h5>
+    </div>
+    <div class="p-5 max-h-[60vh] overflow-y-auto text-xs leading-relaxed text-[var(--text-color-dark)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <p class="mb-3 font-bold"><i18next i18next-id="policy.section1Title"></i18next></p>
+      <p class="mb-3"><i18next i18next-id="policy.section1Content"></i18next></p>
+      <p class="mb-3 font-bold"><i18next i18next-id="policy.section2Title"></i18next></p>
+      <p class="mb-3"><i18next i18next-id="policy.section2Content"></i18next></p>
+      <p class="mb-3 font-bold"><i18next i18next-id="policy.section3Title"></i18next></p>
+      <p class="mb-3"><i18next i18next-id="policy.section3Content"></i18next></p>
+      <p class="mb-3 font-bold"><i18next i18next-id="policy.section4Title"></i18next></p>
+      <p class="mb-3"><i18next i18next-id="policy.section4Content"></i18next></p>
+      <p class="mb-3 font-bold"><i18next i18next-id="policy.section5Title"></i18next></p>
+      <p class="mb-3"><i18next i18next-id="policy.section5Content"></i18next></p>
+      <p class="mb-3 font-bold"><i18next i18next-id="policy.section6Title"></i18next></p>
+      <p class="mb-3"><i18next i18next-id="policy.section6Content"></i18next></p>
+      <p class="mb-3 font-bold"><i18next i18next-id="policy.section7Title"></i18next></p>
+      <p><i18next i18next-id="policy.section7Content"></i18next></p>
+    </div>
+    <div class="flex justify-between p-3.5">
+      <button type="button" class="cursor-pointer rounded-lg bg-[var(--btn-secondary-bg)] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[var(--btn-secondary-hover-bg)] hover:shadow-[0_4px_8px_rgba(0,0,0,0.2)] hover:scale-[1.03] active:scale-100" data-bs-dismiss="modal">
+        <i class="fas fa-times"></i>
+        <i18next i18next-id="modal.cancel">Cancel</i18next>
+      </button>
+    </div>
+  </div>
+  </div>
+ </div>
+
+ <script>
+  (() => {
+    document.addEventListener("click", (event) => {
+      const opener = event.target.closest('[data-bs-toggle="modal"]');
+      if (opener) {
+        const target = document.querySelector(opener.getAttribute("data-bs-target"));
+        if (target?.hasAttribute("data-modal")) {
+          document.body.classList.add("overflow-hidden");
+          target.classList.remove("hidden");
+        }
+        return;
+      }
+
+      if (event.target.closest('[data-bs-dismiss="modal"]')) {
+        const modal = event.target.closest("[data-modal]");
+        if (modal) {
+          document.body.classList.remove("overflow-hidden");
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        }
+      }
+    });
+  })();
+</script>
+  </body>
+</html>
+  </body>
+</html>

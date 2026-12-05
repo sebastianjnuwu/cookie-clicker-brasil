@@ -1,0 +1,16 @@
+[default]
+check-filename = true
+
+[files]
+extend-exclude = [
+  "client/src/js/modules",
+  "client/src/locales/lang",
+  "node_modules",
+  "android",
+]
+
+[default.extend-words]
+strech = "strech"
+contaienr = "contaienr"
+collapsable = "collapsable"
+styl = "styl"
