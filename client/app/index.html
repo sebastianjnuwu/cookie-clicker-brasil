@@ -319,12 +319,12 @@
     <p class="text-sm leading-relaxed m-0"><i18next i18next-id="cookie.message"></i18next></p>
     <div class="flex mt-2">
       <div class="flex-1 px-2.5">
-        <button class="w-full rounded-[1.5rem] border-[1.2px] border-[var(--text-color-dark)] bg-white/10 px-4 py-2.5 text-xs uppercase tracking-wide text-[var(--text-color-dark)] cursor-pointer transition-colors hover:bg-[var(--layout-dark)]" id="reject-cookies">
+        <button type="button" class="w-full rounded-[1.5rem] border-[1.2px] border-[var(--text-color-dark)] bg-white/10 px-4 py-2.5 text-xs uppercase tracking-wide text-[var(--text-color-dark)] cursor-pointer transition-colors hover:bg-[var(--layout-dark)]" id="reject-cookies">
           <i class="fas fa-times-circle"></i> <i18next i18next-id="cookie.reject"></i18next>
         </button>
       </div>
       <div class="flex-1 px-2.5">
-        <button class="w-full rounded-[1.5rem] border-[1.2px] border-[var(--text-color-dark)] bg-white/10 px-4 py-2.5 text-xs uppercase tracking-wide text-[var(--text-color-dark)] cursor-pointer transition-colors hover:bg-[var(--layout-dark)]" id="accept-cookies">
+        <button type="button" class="w-full rounded-[1.5rem] border-[1.2px] border-[var(--text-color-dark)] bg-white/10 px-4 py-2.5 text-xs uppercase tracking-wide text-[var(--text-color-dark)] cursor-pointer transition-colors hover:bg-[var(--layout-dark)]" id="accept-cookies">
           <i class="fas fa-cookie-bite"></i> <i18next i18next-id="cookie.accept"></i18next>
         </button>
       </div>
@@ -341,9 +341,9 @@
  <div id="update-screen" class="hidden fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden bg-black/60 backdrop-blur-xl" style="display: none;">
   <div class="w-[340px] max-w-[90%] rounded-[20px] border border-white/10 bg-white/5 p-10 text-center shadow-[0_0_40px_rgba(255,255,255,0.05)]">
     <h1 class="mb-5 text-[1.8rem] font-semibold uppercase tracking-widest"><i18next i18next-id="update.title">New version available!</i18next></h1>
-    <a class="update-btn inline-block rounded-[20px] bg-[linear-gradient(to_bottom,var(--layout),var(--layout-dark))] px-8 py-3.5 text-base font-bold text-[var(--text-color)] shadow-[0_4px_10px_rgba(0,0,0,0.1)] transition-all hover:scale-105 hover:shadow-[0_0_5px_var(--layout-dark)]">
+    <button type="button" class="update-btn inline-block rounded-[20px] bg-[linear-gradient(to_bottom,var(--layout),var(--layout-dark))] px-8 py-3.5 text-base font-bold text-[var(--text-color)] shadow-[0_4px_10px_rgba(0,0,0,0.1)] transition-all hover:scale-105 hover:shadow-[0_0_5px_var(--layout-dark)]">
       <i class="fas fa-download"></i> <i18next i18next-id="update.download">Download</i18next>
-    </a>
+    </button>
   </div>
 </div>
 
@@ -351,7 +351,7 @@
   <div id="splash-screen" class="flex flex-col items-center justify-center h-screen">
     <img class="w-60 p-4 cursor-pointer" src="./favicon.ico" alt="Cookie Clicker Brasil" width="240" height="240" fetchpriority="high" decoding="async" />
     <div class="absolute bottom-[5vh] left-1/2 -translate-x-1/2 text-center font-['Press_Start_2P'] text-[0.45rem] text-[var(--text-color-dark)] md:bottom-[3vh] md:text-[0.5rem] [&_a]:underline [&_a]:cursor-pointer">
-      <i18next i18next-id="splashScreen.policy"><a data-bs-toggle="modal" data-bs-target="#terms_modal">Termos de Uso</a> e <a data-bs-toggle="modal" data-bs-target="#policy_modal">Política de Privacidade</a></i18next>
+      <i18next i18next-id="splashScreen.policy"><a href="#terms_modal" data-bs-toggle="modal" data-bs-target="#terms_modal">Termos de Uso</a> e <a href="#policy_modal" data-bs-toggle="modal" data-bs-target="#policy_modal">Política de Privacidade</a></i18next>
     </div>
  </div>
 
@@ -384,6 +384,7 @@
 
       <!-- PLAY -->
       <button
+        type="button"
         id="start-playing"
         data-break
         class="group flex w-full cursor-pointer items-center justify-center gap-4 rounded-xl border-4 border-[var(--text-color-dark)] bg-[var(--btn-primary-bg)] px-8 py-5 font-['Press_Start_2P'] text-sm font-bold text-white shadow-[5px_5px_0_var(--text-color-dark)] transition-all duration-100 hover:translate-x-1 hover:translate-y-1 hover:bg-[var(--btn-primary-hover-bg)] hover:shadow-[3px_3px_0_var(--text-color-dark)] active:translate-x-1.5 active:translate-y-1.5 active:shadow-none"
@@ -397,6 +398,7 @@
 
       <!-- SETTINGS -->
       <button
+        type="button"
         id="start-settings"
         data-break
         class="group flex w-full cursor-pointer items-center justify-center gap-4 rounded-xl border-4 border-[var(--text-color-dark)] bg-[var(--btn-secondary-bg)] px-8 py-5 font-['Press_Start_2P'] text-sm font-bold text-white shadow-[5px_5px_0_var(--text-color-dark)] transition-all duration-100 hover:translate-x-1 hover:translate-y-1 hover:bg-[var(--btn-secondary-hover-bg)] hover:shadow-[3px_3px_0_var(--text-color-dark)] active:translate-x-1.5 active:translate-y-1.5 active:shadow-none"
@@ -442,11 +444,11 @@
             </h2>
             <ul id="ranking-list" class="flex max-h-72 w-full flex-col gap-2 overflow-y-auto overscroll-contain touch-pan-y [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"></ul>
             <div class="flex w-full flex-col gap-2">
-                <button id="room_restart" class="hidden w-full cursor-pointer items-center justify-center gap-3 rounded-xl border-4 border-[var(--text-color-dark)] bg-[var(--btn-primary-bg)] px-6 py-4 text-[0.65rem] font-bold text-white shadow-[5px_5px_0_var(--text-color-dark)] transition-all duration-100 hover:translate-x-1 hover:translate-y-1 hover:bg-[var(--btn-primary-hover-bg)] hover:shadow-[3px_3px_0_var(--text-color-dark)] active:translate-x-1.5 active:translate-y-1.5 active:shadow-none">
+                <button type="button" id="room_restart" class="hidden w-full cursor-pointer items-center justify-center gap-3 rounded-xl border-4 border-[var(--text-color-dark)] bg-[var(--btn-primary-bg)] px-6 py-4 text-[0.65rem] font-bold text-white shadow-[5px_5px_0_var(--text-color-dark)] transition-all duration-100 hover:translate-x-1 hover:translate-y-1 hover:bg-[var(--btn-primary-hover-bg)] hover:shadow-[3px_3px_0_var(--text-color-dark)] active:translate-x-1.5 active:translate-y-1.5 active:shadow-none">
                     <i class="fas fa-rotate-right"></i>
                     <i18next i18next-id="ranking.restartButton">Again</i18next>
                 </button>
-                <button id="game_exit" class="flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl border-4 border-[var(--text-color-dark)] bg-[var(--btn-secondary-bg)] px-6 py-4 text-[0.65rem] font-bold text-white shadow-[5px_5px_0_var(--text-color-dark)] transition-all duration-100 hover:translate-x-1 hover:translate-y-1 hover:bg-[var(--btn-secondary-hover-bg)] hover:shadow-[3px_3px_0_var(--text-color-dark)] active:translate-x-1.5 active:translate-y-1.5 active:shadow-none">
+                <button type="button" id="game_exit" class="flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl border-4 border-[var(--text-color-dark)] bg-[var(--btn-secondary-bg)] px-6 py-4 text-[0.65rem] font-bold text-white shadow-[5px_5px_0_var(--text-color-dark)] transition-all duration-100 hover:translate-x-1 hover:translate-y-1 hover:bg-[var(--btn-secondary-hover-bg)] hover:shadow-[3px_3px_0_var(--text-color-dark)] active:translate-x-1.5 active:translate-y-1.5 active:shadow-none">
                     <i class="fas fa-sign-out-alt"></i>
                     <i18next i18next-id="ranking.leaveButton">Exit</i18next>
                 </button>
@@ -493,11 +495,11 @@
         </div>
 
         <div class="flex w-full flex-col gap-2">
-          <button id="start_game" class="flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl border-4 border-[var(--text-color-dark)] bg-[var(--btn-primary-bg)] px-6 py-4 text-[0.65rem] font-bold text-white shadow-[5px_5px_0_var(--text-color-dark)] transition-all duration-100 hover:translate-x-1 hover:translate-y-1 hover:bg-[var(--btn-primary-hover-bg)] hover:shadow-[3px_3px_0_var(--text-color-dark)] active:translate-x-1.5 active:translate-y-1.5 active:shadow-none">
+          <button type="button" id="start_game" class="flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl border-4 border-[var(--text-color-dark)] bg-[var(--btn-primary-bg)] px-6 py-4 text-[0.65rem] font-bold text-white shadow-[5px_5px_0_var(--text-color-dark)] transition-all duration-100 hover:translate-x-1 hover:translate-y-1 hover:bg-[var(--btn-primary-hover-bg)] hover:shadow-[3px_3px_0_var(--text-color-dark)] active:translate-x-1.5 active:translate-y-1.5 active:shadow-none">
             <i class="fas fa-play"></i>
             <i18next i18next-id="ranking.startButton">Start</i18next>
           </button>
-          <button id="leave_room" class="flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl border-4 border-[var(--text-color-dark)] bg-[var(--btn-secondary-bg)] px-6 py-4 text-[0.65rem] font-bold text-white shadow-[5px_5px_0_var(--text-color-dark)] transition-all duration-100 hover:translate-x-1 hover:translate-y-1 hover:bg-[var(--btn-secondary-hover-bg)] hover:shadow-[3px_3px_0_var(--text-color-dark)] active:translate-x-1.5 active:translate-y-1.5 active:shadow-none">
+          <button type="button" id="leave_room" class="flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl border-4 border-[var(--text-color-dark)] bg-[var(--btn-secondary-bg)] px-6 py-4 text-[0.65rem] font-bold text-white shadow-[5px_5px_0_var(--text-color-dark)] transition-all duration-100 hover:translate-x-1 hover:translate-y-1 hover:bg-[var(--btn-secondary-hover-bg)] hover:shadow-[3px_3px_0_var(--text-color-dark)] active:translate-x-1.5 active:translate-y-1.5 active:shadow-none">
             <i class="fas fa-sign-out-alt"></i>
             <i18next i18next-id="ranking.leaveButton">Leave</i18next>
           </button>
@@ -560,10 +562,10 @@
       </div>
       <form id="form">
           <div class="mb-3">
-              <label class="mb-2 inline-block font-bold whitespace-nowrap text-[0.6rem] text-[var(--text-color-dark)]">
+              <span class="mb-2 inline-block font-bold whitespace-nowrap text-[0.6rem] text-[var(--text-color-dark)]">
                   <i class="fas fa-list-ul mr-1"></i>
                   <i18next i18next-id="game.gameOptionLabel">Choose an option:</i18next>
-              </label>
+              </span>
               <div class="flex flex-col gap-2">
                   <div class="flex cursor-pointer items-center gap-3 rounded-2xl border-2 border-[var(--text-color-dark)] bg-[var(--layout-dark)] px-3 py-2.5 transition-all duration-200 ease-in-out has-checked:border-[var(--btn-primary-bg)] has-checked:bg-[var(--layout)] has-checked:shadow-[inset_2px_2px_0_rgba(0,0,0,0.08)] hover:-translate-y-0.5 hover:bg-[var(--layout)] active:scale-[0.98]">
                       <input class="peer pointer-events-none absolute h-0 w-0 opacity-0" type="radio" name="option_game" id="room_random"
@@ -661,7 +663,7 @@
             <i class="fas fa-times mr-1"></i>
             <i18next i18next-id="modal.cancel">Cancel</i18next>
         </button>
-        <button id="form_button" class="cursor-pointer rounded-full border-2 border-[var(--text-color-dark)] bg-[var(--btn-primary-bg)] px-5 py-2.5 text-[0.55rem] font-semibold text-white shadow-[0_3px_6px_rgba(0,0,0,0.2)] transition-colors hover:bg-[var(--btn-primary-hover-bg)]">
+        <button type="button" id="form_button" class="cursor-pointer rounded-full border-2 border-[var(--text-color-dark)] bg-[var(--btn-primary-bg)] px-5 py-2.5 text-[0.55rem] font-semibold text-white shadow-[0_3px_6px_rgba(0,0,0,0.2)] transition-colors hover:bg-[var(--btn-primary-hover-bg)]">
             <i class="fas fa-check mr-1"></i>
             <i18next i18next-id="modal.confirm">Confirm</i18next>
         </button>
@@ -914,7 +916,5 @@
     });
   })();
 </script>
-  </body>
-</html>
   </body>
 </html>

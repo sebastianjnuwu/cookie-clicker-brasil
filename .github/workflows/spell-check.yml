@@ -20,4 +20,4 @@ jobs:
       - name: Run Spelling Check 🔎
         uses: crate-ci/typos@master
         with:
-          config: ./typos.toml
+          config: ./client/typos.toml

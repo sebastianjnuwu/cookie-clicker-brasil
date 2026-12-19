@@ -155,7 +155,9 @@ const appendAvatarButton = (seed: string, animate: boolean): void => {
 const updateAvatarGrid = (): void => {
   if (!grid) return;
   grid.innerHTML = "";
-  seeds.forEach((seed) => appendAvatarButton(seed, false));
+  seeds.forEach((seed) => {
+    appendAvatarButton(seed, false);
+  });
 };
 
 grid?.addEventListener("click", (event) => {
