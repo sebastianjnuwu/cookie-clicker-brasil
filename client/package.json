@@ -16,27 +16,27 @@
     "update": "npx cap update"
   },
   "dependencies": {
-    "@capacitor-community/admob": "^9.0.0",
-    "@capacitor/android": "^9.1.0",
-    "@capacitor/app": "^9.0.2",
-    "@capacitor/core": "^9.1.0",
-    "@capacitor/splash-screen": "^9.0.2",
+    "@capacitor-community/admob": "^9.1.2",
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/splash-screen": "^9.0.3",
     "@fontsource/medievalsharp": "^5.3.1",
     "@fontsource/press-start-2p": "^5.3.1",
     "@fortawesome/fontawesome-free": "^7.3.1",
     "eruda": "^3.4.3",
-    "firebase": "^13.4.0",
-    "i18next": "^27.2.11",
+    "firebase": "^13.5.1",
+    "i18next": "^27.2.17",
     "jquery": "^4.1.0",
     "socket.io-client": "^4.8.4"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
-    "@capacitor/cli": "^9.1.0",
+    "@biomejs/biome": "^2.6.12",
+    "@capacitor/cli": "^9.2.1",
     "@tailwindcss/vite": "^4.3.5",
     "tailwindcss": "^4.3.5",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.1"
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
   },
   "engines": {
     "npm": ">=10",
